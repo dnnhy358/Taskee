@@ -16,6 +16,7 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
+            - run: cd android && gradle wrapper --gradle-version 8.14
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
