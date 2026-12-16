@@ -15,11 +15,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.14'
       - run: flutter pub get
-      - run: cd android && gradle wrapper --gradle-version 8.14
+      - run: flutter create --platforms=android --project-name taskee /tmp/gen && cp /tmp/gen/android/gradlew /tmp/gen/android/gradlew.bat android/ && cp /tmp/gen/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/ && chmod +x android/gradlew
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
